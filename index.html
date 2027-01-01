@@ -18,7 +18,7 @@
             --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
             --gradient-success: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
         }
-        body { background: var(--darker); color: var(--light); min-height: 100vh; overflow-x: hidden; position: relative; }
+        body { background: var(--darker); color: var(--light); min-height: 100vh; overflow-x: hidden; position: relative; opacity: 1; }
         .bg-animation {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
             background:
@@ -174,7 +174,7 @@
         body.light-theme .order-detail-card, body.light-theme .status-timeline, body.light-theme .order-id-big { background: rgba(240,240,245,0.8); }
         body.light-theme .action-btn-secondary { background: rgba(240,240,245,0.8); }
         /* Confirmation */
-        .confirmation-screen { display: none; animation: scaleIn 0.5s ease-out; }
+        .confirmation-screen { display: block; animation: scaleIn 0.5s ease-out; }
         @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .confirmation-wrapper { background: rgba(26,26,46,0.7); backdrop-filter: blur(20px); border: 1px solid rgba(46,204,113,0.3); border-radius: 28px; padding: 3rem 2.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 80px rgba(46,204,113,0.15); position: relative; overflow: hidden; text-align: center; }
         .confirmation-wrapper::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-success); }
@@ -225,7 +225,6 @@
         .error-message { color: var(--danger); font-size: 0.85rem; margin-top: 0.4rem; display: none; align-items: center; gap: 0.3rem; }
         .error-message.show { display: flex; }
         .form-input.error { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(231,76,60,0.1); }
-        /* Responsive */
         @media (max-width: 768px) {
             .live-stats { grid-template-columns: repeat(2,1fr); }
             .trust-badges { grid-template-columns: repeat(2,1fr); }
@@ -253,18 +252,13 @@
     </style>
 </head>
 <body>
-    <!-- Backgrounds -->
     <div class="bg-animation"></div>
     <div class="bg-grid"></div>
     <div class="particles" id="particles"></div>
 
-    <!-- Theme Toggle -->
     <div class="theme-toggle" onclick="toggleTheme()" title="Tema Değiştir">🌙</div>
-
-    <!-- WhatsApp Float -->
     <div class="whatsapp-float" onclick="openWhatsApp()" title="WhatsApp Destek">💬</div>
 
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
             <div class="logo-icon">🎮</div>
@@ -276,14 +270,12 @@
     </nav>
 
     <!-- Main Container -->
-    <div class="container" id="mainContainer">
-        <!-- Hero -->
+    <div class="container" id="mainContainer" style="display: block;">
         <div class="hero">
             <h1>PUBG Mobile<br><span class="highlight">UC Gönder</span></h1>
             <p>Premium UC hizmeti - Hızlı, güvenli ve anında teslimat</p>
         </div>
 
-        <!-- Live Stats -->
         <div class="live-stats">
             <div class="stat-card">
                 <div class="stat-icon">🔥</div>
@@ -307,7 +299,6 @@
             </div>
         </div>
 
-        <!-- Game Logo -->
         <div class="game-logo-area">
             <div class="game-logo">
                 <div class="game-logo-icon">🎯</div>
@@ -315,11 +306,9 @@
             </div>
         </div>
 
-        <!-- Form Card -->
         <div class="form-card">
             <div class="form-title">UC Gönderim Formu</div>
 
-            <!-- Player ID -->
             <div class="form-group">
                 <label class="form-label">PUBG Mobile Oyuncu ID</label>
                 <div class="form-input-wrapper">
@@ -329,7 +318,6 @@
                 <div class="error-message" id="playerIdError">❌ Geçersiz Oyuncu ID (min 8 hane)</div>
             </div>
 
-            <!-- UC Amount -->
             <div class="form-group">
                 <label class="form-label">UC Miktarı</label>
                 <div class="uc-amounts">
@@ -362,7 +350,6 @@
                 <div class="error-message" id="amountError">❌ UC miktarı seçin veya girin</div>
             </div>
 
-            <!-- Coupon -->
             <div class="form-group">
                 <label class="form-label">Kupon Kodu (Opsiyonel)</label>
                 <div class="coupon-wrapper">
@@ -372,7 +359,6 @@
                 <div class="coupon-msg" id="couponMsg"></div>
             </div>
 
-            <!-- Price Preview -->
             <div class="price-preview" id="pricePreview">
                 <span class="price-preview-label">💰 Toplam Tutar:</span>
                 <span>
@@ -384,7 +370,6 @@
             <button class="submit-btn" id="submitBtn" onclick="submitOrder()">🚀 UC Gönder</button>
         </div>
 
-        <!-- Trust Badges -->
         <div class="trust-section">
             <div class="section-title">🛡️ Neden Biz?</div>
             <div class="trust-badges">
@@ -411,7 +396,6 @@
             </div>
         </div>
 
-        <!-- Reviews -->
         <div class="reviews-section">
             <div class="section-title">💬 Müşteri Yorumları</div>
             <div class="reviews-slider">
@@ -458,7 +442,6 @@
             </div>
         </div>
 
-        <!-- FAQ -->
         <div class="faq-section">
             <div class="section-title">❓ Sıkça Sorulan Sorular</div>
             <div class="faq-item">
@@ -597,7 +580,6 @@
         }
         createParticles();
 
-        // Live stats - hafif animasyon
         function animateStats() {
             setInterval(() => {
                 const orders = document.getElementById('statOrders');
@@ -612,7 +594,6 @@
         }
         animateStats();
 
-        // UC buttons
         document.querySelectorAll('.uc-amount-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.uc-amount-btn').forEach(b => b.classList.remove('active'));
@@ -625,7 +606,6 @@
             });
         });
 
-        // Custom amount
         document.getElementById('customAmount').addEventListener('input', (e) => {
             if (e.target.value) {
                 document.querySelectorAll('.uc-amount-btn').forEach(b => b.classList.remove('active'));
@@ -645,7 +625,6 @@
             }
         });
 
-        // Coupon
         function applyCoupon() {
             const code = document.getElementById('couponCode').value.trim().toUpperCase();
             const msg = document.getElementById('couponMsg');
@@ -688,7 +667,6 @@
             }
         }
 
-        // Player ID
         document.getElementById('playerId').addEventListener('input', (e) => {
             e.target.value = e.target.value.replace(/\D/g, '');
             if (e.target.value.length >= 8) {
@@ -697,7 +675,6 @@
             }
         });
 
-        // Submit
         function submitOrder() {
             const playerId = document.getElementById('playerId').value.trim();
             const customAmount = document.getElementById('customAmount').value.trim();
@@ -720,7 +697,6 @@
             }
             if (hasError || !amount || !price) return;
 
-            // Kupon indirim
             if (appliedCoupon) {
                 if (appliedCoupon.type === 'percent') price = price - (price * (appliedCoupon.discount / 100));
                 else price = Math.max(0, price - appliedCoupon.discount);
@@ -814,35 +790,28 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // FAQ toggle
-        function toggleFAQ(el) {
-            const item = el.parentElement;
-            item.classList.toggle('open');
-        }
+        function toggleFAQ(el) { el.parentElement.classList.toggle('open'); }
 
-        // Theme toggle
         function toggleTheme() {
             document.body.classList.toggle('light-theme');
             const t = document.querySelector('.theme-toggle');
             t.textContent = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
         }
 
-        // WhatsApp
         function openWhatsApp() {
             const msg = encodeURIComponent('Merhaba, PUBG Mobile UC hakkında bilgi almak istiyorum.');
             window.open(`https://wa.me/905XXXXXXXXX?text=${msg}`, '_blank');
         }
 
-        // Enter tuşları
         document.getElementById('playerId').addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('customAmount').focus(); });
         document.getElementById('customAmount').addEventListener('keypress', e => { if (e.key === 'Enter') submitOrder(); });
         document.getElementById('couponCode').addEventListener('keypress', e => { if (e.key === 'Enter') applyCoupon(); });
 
-        // Sayfa açıldığında
+        // ✅ SAYFA YÜKLENDİĞİNDE GÖRÜNÜRLÜK GARANTİSİ
         window.addEventListener('load', () => {
-            document.body.style.opacity = '0';
-            document.body.style.transition = 'opacity 0.5s ease';
-            setTimeout(() => { document.body.style.opacity = '1'; }, 100);
+            document.body.style.opacity = '1';
+            document.getElementById('mainContainer').style.display = 'block';
+            document.getElementById('confirmationContainer').style.display = 'none';
         });
     </script>
 </body>
