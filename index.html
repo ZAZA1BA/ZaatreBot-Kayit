@@ -3,129 +3,1169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siparişler</title>
+    <title>PUBG Mobile UC Gönder - Hızlı ve Güvenli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        * {
             margin: 0;
-            padding: 20px;
-            background-color: #ffffff;
-            color: #111111;
-            font-size: 18px; /* Görseldeki genel yazı boyutu */
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
-        /* Üst Kısım: Başlık ve Sağdaki Link */
-        .top-header {
+        :root {
+            --primary: #f39c12;
+            --primary-dark: #e67e22;
+            --secondary: #1a1a2e;
+            --dark: #0f0f1e;
+            --darker: #080810;
+            --light: #f5f5f7;
+            --gray: #8a8a9a;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --gradient: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(243, 156, 18, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(230, 126, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(243, 156, 18, 0.08) 0%, transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(243, 156, 18, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(243, 156, 18, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 100%);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(243, 156, 18, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            margin-top: 10px;
+            animation: slideDown 0.6s ease-out;
         }
 
-        .top-header h2 {
-            font-size: 22px;
-            font-weight: 400;
-            margin: 0;
-            color: #1a1a1a;
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
-        .top-header .show-all {
-            color: #2b7bd6;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 400;
-        }
-
-        /* Büyük Ana Başlık */
-        h1 {
-            font-size: 42px;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-top: 0;
-            margin-bottom: 25px;
-            line-height: 1.1;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             letter-spacing: -0.5px;
         }
 
-        /* Sipariş Kartı (Çerçeveli Alan) */
-        .order-card {
-            border: 1px solid #d1d1d1;
-            padding: 20px;
-            background-color: #ffffff;
-        }
-
-        /* Satırlar */
-        .row {
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient);
+            border-radius: 10px;
             display: flex;
-            margin-bottom: 22px;
-            align-items: flex-start;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(243, 156, 18, 0.4);
+            -webkit-text-fill-color: white;
+            animation: logoFloat 3s ease-in-out infinite;
         }
 
-        .row:last-child {
-            margin-bottom: 0;
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
         }
 
-        /* Etiketler (Sol Taraf) */
-        .label {
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge {
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+            animation: underlineGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes underlineGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(243, 156, 18, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(243, 156, 18, 1); }
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Game Logo Area */
+        .game-logo-area {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .game-logo {
+            background: var(--gradient-dark);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 60px rgba(243, 156, 18, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(243, 156, 18, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .game-logo-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(243, 156, 18, 0.8));
+        }
+
+        .game-logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(243, 156, 18, 0.15);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .form-title {
+            font-size: 1.3rem;
             font-weight: 700;
-            width: 170px;
-            flex-shrink: 0;
-            color: #111111;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        /* Değerler (Sağ Taraf) */
-        .value {
-            flex-grow: 1;
-            color: #222222;
+        .form-title::before {
+            content: '⚡';
+            font-size: 1.5rem;
         }
 
-        /* İşlemler Linki */
-        .link {
-            color: #2b7bd6;
-            text-decoration: none;
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .form-label::before {
+            content: '▸';
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .form-input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(8, 8, 16, 0.8);
+            border: 2px solid rgba(243, 156, 18, 0.15);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: var(--light);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: rgba(8, 8, 16, 0.9);
+            box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.1), 0 0 20px rgba(243, 156, 18, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-input:hover {
+            border-color: rgba(243, 156, 18, 0.3);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--primary);
+            pointer-events: none;
+        }
+
+        /* UC Amount Selector */
+        .uc-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .uc-amount-btn {
+            background: rgba(8, 8, 16, 0.8);
+            border: 2px solid rgba(243, 156, 18, 0.15);
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
             cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: var(--light);
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .uc-amount-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .uc-amount-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.2);
+        }
+
+        .uc-amount-btn.active {
+            border-color: var(--primary);
+            background: var(--gradient);
+            color: var(--dark);
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.4);
+        }
+
+        .uc-amount-btn .uc-icon {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .uc-amount-btn .uc-price {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        .uc-amount-btn.active .uc-price {
+            color: rgba(8, 8, 16, 0.8);
+        }
+
+        /* Custom Amount */
+        .custom-amount-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-amount-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            white-space: nowrap;
+        }
+
+        .custom-amount-input {
+            flex: 1;
+            background: rgba(8, 8, 16, 0.8);
+            border: 2px solid rgba(243, 156, 18, 0.15);
+            border-radius: 10px;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.95rem;
+            color: var(--light);
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-amount-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.1);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: var(--gradient);
+            border: none;
+            border-radius: 14px;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.6);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(243, 156, 18, 0.1);
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(243, 156, 18, 0.3);
+            transform: translateY(-3px);
+            background: rgba(26, 26, 46, 0.7);
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .info-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-desc {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Confirmation Screen */
+        .confirmation-screen {
+            display: none;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .confirmation-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 80px rgba(46, 204, 113, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirmation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(46, 204, 113, 0.15);
+            border: 3px solid var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            animation: successBounce 0.6s ease-out;
+        }
+
+        @keyframes successBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .confirmation-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--success);
+        }
+
+        .confirmation-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .order-details {
+            background: rgba(8, 8, 16, 0.6);
+            border: 1px solid rgba(243, 156, 18, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(243, 156, 18, 0.05);
+        }
+
+        .order-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-detail-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .order-detail-value {
+            font-weight: 700;
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+
+        .order-detail-value.highlight {
+            color: var(--primary);
+        }
+
+        .order-id {
+            background: rgba(243, 156, 18, 0.1);
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--primary);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+        }
+
+        .new-order-btn {
+            width: 100%;
+            background: var(--gradient);
+            border: none;
+            border-radius: 14px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+        }
+
+        .new-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(8, 8, 16, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--dark);
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        .footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .game-logo {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .game-logo-text {
+                font-size: 1.2rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .uc-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .confirmation-card {
+                padding: 1.5rem;
+            }
+
+            .confirmation-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
         }
     </style>
 </head>
 <body>
 
-    <!-- Üst Kısım -->
-    <div class="top-header">
-        <h2>Geçmiş Siparişler</h2>
-        <a href="#" class="show-all">Hepsini Göster</a>
+    <!-- Animated Backgrounds -->
+    <div class="bg-animation"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🎮</div>
+            <span>UC GÖNDER</span>
+        </div>
+        <div class="navbar-right">
+            <div class="badge">Sistem Aktif</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>
+                PUBG Mobile<br>
+                <span class="highlight">UC Gönder</span>
+            </h1>
+            <p>Hızlı, güvenli ve anında teslimat ile UC ihtiyacını karşıla</p>
+        </div>
+
+        <!-- Game Logo -->
+        <div class="game-logo-area">
+            <div class="game-logo">
+                <div class="game-logo-icon">🎯</div>
+                <div class="game-logo-text">PUBG MOBILE</div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <div class="form-title">UC Gönderim Formu</div>
+
+            <!-- Player ID -->
+            <div class="form-group">
+                <label class="form-label">PUBG Mobile Oyuncu ID</label>
+                <div class="form-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="playerId" 
+                        class="form-input" 
+                        placeholder="Örnek: 51234567890"
+                        maxlength="15"
+                    >
+                    <span class="input-icon">🆔</span>
+                </div>
+                <div class="error-message" id="playerIdError">
+                    ❌ Geçersiz Oyuncu ID
+                </div>
+            </div>
+
+            <!-- UC Amount -->
+            <div class="form-group">
+                <label class="form-label">UC Miktarı</label>
+                <div class="uc-amounts">
+                    <div class="uc-amount-btn" data-amount="60">
+                        <span class="uc-icon">💎</span>
+                        60 UC
+                        <span class="uc-price">₺15</span>
+                    </div>
+                    <div class="uc-amount-btn" data-amount="325">
+                        <span class="uc-icon">💎</span>
+                        325 UC
+                        <span class="uc-price">₺65</span>
+                    </div>
+                    <div class="uc-amount-btn" data-amount="660">
+                        <span class="uc-icon">💎</span>
+                        660 UC
+                        <span class="uc-price">₺130</span>
+                    </div>
+                    <div class="uc-amount-btn" data-amount="1800">
+                        <span class="uc-icon">💎</span>
+                        1800 UC
+                        <span class="uc-price">₺325</span>
+                    </div>
+                    <div class="uc-amount-btn" data-amount="3850">
+                        <span class="uc-icon">💎</span>
+                        3850 UC
+                        <span class="uc-price">₺650</span>
+                    </div>
+                    <div class="uc-amount-btn" data-amount="8100">
+                        <span class="uc-icon">💎</span>
+                        8100 UC
+                        <span class="uc-price">₺1300</span>
+                    </div>
+                </div>
+                <div class="custom-amount-wrapper">
+                    <span class="custom-amount-label">Özel Miktar:</span>
+                    <input 
+                        type="number" 
+                        id="customAmount" 
+                        class="custom-amount-input" 
+                        placeholder="UC miktarı girin"
+                        min="1"
+                    >
+                </div>
+                <div class="error-message" id="amountError">
+                    ❌ UC miktarı seçin veya girin
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="submit-btn" id="submitBtn" onclick="submitOrder()">
+                🚀 UC Gönder
+            </button>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="info-card">
+                <span class="info-icon">⚡</span>
+                <div class="info-title">Anında Teslimat</div>
+                <div class="info-desc">Saniyeler içinde</div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🛡️</span>
+                <div class="info-title">Güvenli Ödeme</div>
+                <div class="info-desc">%100 güvenli</div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">💬</span>
+                <div class="info-title">7/24 Destek</div>
+                <div class="info-desc">Her zaman yanınızda</div>
+            </div>
+        </div>
     </div>
 
-    <!-- Ana Başlık -->
-    <h1>Geçmiş<br>Siparişler</h1>
+    <!-- Confirmation Screen -->
+    <div class="container" id="confirmationContainer" style="display: none;">
+        <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+            <div class="confirmation-title">Sipariş Onaylandı!</div>
+            <div class="confirmation-subtitle">UC gönderiminiz başarıyla tamamlandı</div>
 
-    <!-- Sipariş Detay Kutusu -->
-    <div class="order-card">
-        <div class="row">
-            <div class="label">Sipariş #:</div>
-            <div class="value">GRO000626362</div>
-        </div>
-        <div class="row">
-            <div class="label">Tarih:</div>
-            <div class="value">20.10.2026</div>
-        </div>
-        <div class="row">
-            <div class="label">Gönderim Adresi:</div>
-            <div class="value">Halil Kaya</div>
-        </div>
-        <div class="row">
-            <div class="label">Sipariş Toplamı:</div>
-            <div class="value">653.146,10 TL</div>
-        </div>
-        <div class="row">
-            <div class="label">Durum:</div>
-            <div class="value">Siparişiniz Hazırlılıyor</div>
-        </div>
-        <div class="row">
-            <div class="label">İşlemler:</div>
-            <div class="value"><a href="#" class="link">Siparişi Göster</a></div>
+            <div class="order-details">
+                <div class="order-detail-item">
+                    <div class="order-detail-label">📋 Sipariş No</div>
+                    <div class="order-detail-value order-id" id="orderId">#UC0000000</div>
+                </div>
+                <div class="order-detail-item">
+                    <div class="order-detail-label">🆔 Oyuncu ID</div>
+                    <div class="order-detail-value" id="confirmPlayerId">-</div>
+                </div>
+                <div class="order-detail-item">
+                    <div class="order-detail-label">💎 UC Miktarı</div>
+                    <div class="order-detail-value highlight" id="confirmAmount">-</div>
+                </div>
+                <div class="order-detail-item">
+                    <div class="order-detail-label">💰 Toplam Tutar</div>
+                    <div class="order-detail-value highlight" id="confirmPrice">-</div>
+                </div>
+                <div class="order-detail-item">
+                    <div class="order-detail-label">⏰ Tarih</div>
+                    <div class="order-detail-value" id="confirmDate">-</div>
+                </div>
+            </div>
+
+            <button class="new-order-btn" onclick="newOrder()">
+                🎮 Yeni Sipariş Oluştur
+            </button>
         </div>
     </div>
 
+    <!-- Footer -->
+    <div class="footer">
+        © 2025 <span>UC GÖNDER</span> - Güvenli PUBG Mobile UC Hizmeti
+    </div>
+
+    <script>
+        // UC fiyat listesi
+        const UC_PRICES = {
+            60: 15,
+            325: 65,
+            660: 130,
+            1800: 325,
+            3850: 650,
+            8100: 1300
+        };
+
+        // Özel miktar fiyat hesaplama (1 UC = 0.25 TL)
+        const CUSTOM_UC_PRICE = 0.25;
+
+        let selectedAmount = null;
+
+        // UC amount butonları
+        document.querySelectorAll('.uc-amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Aktif state temizle
+                document.querySelectorAll('.uc-amount-btn').forEach(b => b.classList.remove('active'));
+                
+                // Bu butonu aktif yap
+                btn.classList.add('active');
+                
+                // Miktarı kaydet
+                selectedAmount = parseInt(btn.dataset.amount);
+                
+                // Custom input'u temizle
+                document.getElementById('customAmount').value = '';
+                
+                // Hata temizle
+                document.getElementById('amountError').classList.remove('show');
+            });
+        });
+
+        // Custom amount input
+        document.getElementById('customAmount').addEventListener('input', (e) => {
+            if (e.target.value) {
+                // Buton aktifliğini kaldır
+                document.querySelectorAll('.uc-amount-btn').forEach(b => b.classList.remove('active'));
+                selectedAmount = null;
+                document.getElementById('amountError').classList.remove('show');
+            }
+        });
+
+        // Player ID validation
+        document.getElementById('playerId').addEventListener('input', (e) => {
+            // Sadece rakam
+            e.target.value = e.target.value.replace(/\D/g, '');
+            
+            // Hata temizle
+            if (e.target.value.length >= 8) {
+                document.getElementById('playerIdError').classList.remove('show');
+                e.target.classList.remove('error');
+            }
+        });
+
+        // Sipariş gönderme
+        function submitOrder() {
+            const playerId = document.getElementById('playerId').value.trim();
+            const customAmount = document.getElementById('customAmount').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Validation
+            let hasError = false;
+
+            if (!playerId || playerId.length < 8) {
+                document.getElementById('playerIdError').classList.add('show');
+                document.getElementById('playerId').classList.add('error');
+                hasError = true;
+            }
+
+            let amount = selectedAmount;
+            let price = 0;
+
+            if (customAmount) {
+                amount = parseInt(customAmount);
+                if (amount < 1) {
+                    hasError = true;
+                }
+                price = Math.round(amount * CUSTOM_UC_PRICE * 100) / 100;
+            } else if (selectedAmount) {
+                price = UC_PRICES[selectedAmount] || Math.round(selectedAmount * CUSTOM_UC_PRICE * 100) / 100;
+            } else {
+                document.getElementById('amountError').classList.add('show');
+                hasError = true;
+            }
+
+            if (hasError || !amount) return;
+
+            // Loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> İşleniyor...';
+
+            // Simülasyon (1.5 saniye)
+            setTimeout(() => {
+                showConfirmation(playerId, amount, price);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '🚀 UC Gönder';
+            }, 1500);
+        }
+
+        // Onay ekranı
+        function showConfirmation(playerId, amount, price) {
+            // Sipariş no oluştur
+            const orderId = '#UC' + Math.floor(1000000 + Math.random() * 9000000);
+            
+            // Tarih
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('tr-TR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Bilgileri doldur
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('confirmPlayerId').textContent = playerId;
+            document.getElementById('confirmAmount').textContent = amount.toLocaleString('tr-TR') + ' UC';
+            document.getElementById('confirmPrice').textContent = '₺' + price.toLocaleString('tr-TR', {minimumFractionDigits: 2});
+            document.getElementById('confirmDate').textContent = dateStr;
+
+            // Ekranları değiştir
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('confirmationContainer').style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Log (gerçek uygulamada API'ye gönderilir)
+            console.log('Sipariş:', { orderId, playerId, amount, price, date: dateStr });
+        }
+
+        // Yeni sipariş
+        function newOrder() {
+            // Formu temizle
+            document.getElementById('playerId').value = '';
+            document.getElementById('customAmount').value = '';
+            document.querySelectorAll('.uc-amount-btn').forEach(b => b.classList.remove('active'));
+            selectedAmount = null;
+
+            // Hataları temizle
+            document.querySelectorAll('.error-message').forEach(e => e.classList.remove('show'));
+            document.querySelectorAll('.form-input, .custom-amount-input').forEach(e => e.classList.remove('error'));
+
+            // Ekranları değiştir
+            document.getElementById('confirmationContainer').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Enter tuşu ile gönderme
+        document.getElementById('playerId').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('customAmount').focus();
+            }
+        });
+
+        document.getElementById('customAmount').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                submitOrder();
+            }
+        });
+
+        // Sayfa açıldığında animasyon
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
 </body>
 </html>
